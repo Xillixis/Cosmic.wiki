@@ -1,0 +1,106 @@
+<a id="user-content-introduction" class="anchor" href="#introduction" aria-hidden="true"><svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg>
+<h3>Step 1 — Installing the Nginx Web Server</h3>
+<pre><code>$ sudo apt update
+</code></pre>
+<h3>Step 2 — Installing MariaDB</h3>
+<pre><code>$ sudo apt install mariadb-server
+$ sudo mysql_secure_installation
+
+$ sudo mariadb
+</code></pre>
+<p><code>MariaDB [(none)] =&gt;</code></p>
+<ol>
+<li><code>CREATE DATABASE example_database;</code></li>
+<li><code>GRANT ALL ON example_database.* TO 'example_user'@'%' IDENTIFIED BY 'password' WITH GRANT OPTION;</code></li>
+<li><code>  FLUSH PRIVILEGES;</code></li>
+<li><code> exit;</code></li>
+</ol>
+<h3>To allow remote database connection</h3>
+<pre><code>$ sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+</code></pre>
+<p>Open the 50-server.cnf file and replace this code below</p>
+<pre><code>bind-address            = 127.0.0.1
+</code></pre>
+<p><strong>To this</strong></p>
+<pre><code>bind-address            = 0.0.0.0
+<br>
+$ systemctl restart mariadb
+</code></pre>
+<h3>Step 3 — Installing PHP</h3>
+<pre><code>$ sudo apt update
+$ sudo sudo apt upgrade -y &amp;&amp; sudo reboot
+
+$ sudo apt -y install lsb-release apt-transport-https ca-certificates 
+$ sudo wget -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
+$ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
+$ sudo apt update
+$ sudo apt upgrade
+$ sudo apt install php7.4-common php7.4-mysql php7.4-xml php7.4-xmlrpc php7.4-curl php7.4-gd php7.4-imagick php7.4-cli php7.4-dev php7.4-imap php7.4-mbstring php7.4-opcache php7.4-soap php7.4-zip php7.4-intl -y
+$ sudo apt-get install nginx php7.4-fpm
+</code></pre>
+
+<h3>Step 4 — Configuring Nginx to Use the PHP Processor</h3>
+<pre><code>$ sudo nano /etc/nginx/sites-available/default
+</code></pre>
+<p>Open the default file and insert this code below</p>
+<pre><code>server {
+	listen 80;
+	listen [::]:80;
+
+	root /var/www/html/public;
+	index index.php index.html index.htm;
+
+	server_name LINK www.LINK;
+
+	location / {
+		try_files $uri $uri/ /index.php?$query_string;
+	}
+
+	location ~ \.php$ {
+		include snippets/fastcgi-php.conf;
+		fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+	}
+
+}
+server{
+	listen 80 default_server;
+	listen [::]:80 default_server;
+	server_name "";
+	return 444;
+	root /var/www/html/public;
+	index index.php index.html;
+	location /{
+		return 444;
+	}
+}
+</code></pre>
+<h3>Step 5 — Install Cosmic</h3>
+<pre><code>$ sudo apt-get install unzip
+<br>
+<br>
+Insert the CMS inside "/var/www/html/"
+$ unzip filename.zip
+<br>
+<br>
+$ sudo chmod 777 App
+$ sudo chmod 777 public
+$ sudo chmod 777 public/tmp
+$ sudo chmod 777 public/tmp/NAME.cache
+</code></pre>
+<h3>Step 6 — Configure Arcturus Morningstar</h3>
+<pre><code>Insert the EMU inside "home/Arcturus" (Create the Arcturus map in /home/)
+<br>
+$ unzip filename.zip
+</code></pre>
+<p>Linux is built that when you close your SSH your session will be lost and everything will close
+That means that if your emulator is running it will be closed when you close your session.
+For that we have a program called screen that everything runs in the background.</p>
+<pre><code>$ sudo apt install screen
+$ sudo apt install default-jre
+
+$ sudo screen
+</code></pre>
+<p><strong>Press space 2 times.</strong></p>
+<pre><code>$ java -jar FILENAME.jar
+</code></pre>
+<p>Emulator is now running.</p>
